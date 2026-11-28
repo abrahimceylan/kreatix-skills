@@ -17,7 +17,7 @@ A short report on how the user's pages did in a period, written only from the nu
 Use the first of these that is available.
 
 1. **Kreatix MCP tools.** If tools named `get_stats` and `list_posts` are available (some agents show them with a prefix such as `mcp__kreatix__`), use them. To add the server, its address is `https://api.kreatix.cc/mcp` (Streamable HTTP) with the header `Authorization: Bearer <key>`. In Claude Code: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"`.
-2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
+2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx github:abrahimceylan/kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
 3. **Neither.** Tell the user to create a key at https://kreatix.cc/settings/agent (Settings, then AI agent) and to put it in the agent's MCP settings or in `KREATIX_API_KEY`. Do not ask them to paste the key into the chat. Stop until one of the two works.
 
 | Step | MCP tool | CLI |
@@ -41,7 +41,7 @@ Call `get_stats` with the period:
 ```
 
 ```bash
-npx kreatix-cli stats --period 7d --json
+npx github:abrahimceylan/kreatix-cli stats --period 7d --json
 ```
 
 The answer holds:

@@ -66,7 +66,7 @@ For agents that run shell commands. Put the key in the agent's environment and t
 
 ```bash
 export KREATIX_API_KEY=kx_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-npx kreatix-cli channels
+npx github:abrahimceylan/kreatix-cli channels
 ```
 
 ## The three skills

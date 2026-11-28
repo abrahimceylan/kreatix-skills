@@ -17,7 +17,7 @@ A list of topics becomes a week of posts: which topic on which day, at what time
 Use the first of these that is available.
 
 1. **Kreatix MCP tools.** If tools named `list_channels`, `schedule_post` and `list_posts` are available (some agents show them with a prefix such as `mcp__kreatix__`), use them. To add the server, its address is `https://api.kreatix.cc/mcp` (Streamable HTTP) with the header `Authorization: Bearer <key>`. In Claude Code: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"`.
-2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
+2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx github:abrahimceylan/kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
 3. **Neither.** Tell the user to create a key at https://kreatix.cc/settings/agent (Settings, then AI agent) and to put it in the agent's MCP settings or in `KREATIX_API_KEY`. Do not ask them to paste the key into the chat. Stop until one of the two works.
 
 | Step | MCP tool | CLI |
@@ -103,7 +103,7 @@ One `schedule_post` call per row:
 With the CLI:
 
 ```bash
-npx kreatix-cli schedule --json \
+npx github:abrahimceylan/kreatix-cli schedule --json \
   --channels 101,102,103,104 \
   --media https://www.tiktok.com/@you/video/7000000000000000001 \
   --caption "The caption of this row" \

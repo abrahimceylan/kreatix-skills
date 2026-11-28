@@ -59,7 +59,7 @@ for (const name of SKILLS) {
 		assert.match(body, /## Connect to Kreatix/);
 		assert.ok(body.includes('https://api.kreatix.cc/mcp'));
 		assert.ok(body.includes('Authorization: Bearer'));
-		assert.ok(body.includes('npx kreatix-cli'));
+		assert.ok(body.includes('npx github:abrahimceylan/kreatix-cli'));
 		assert.ok(body.includes('KREATIX_API_KEY'));
 		assert.ok(body.includes('https://kreatix.cc/settings/agent'));
 		assert.ok(!/kx_live_[A-Za-z0-9_-]{32}/.test(body), 'no key in a skill');
@@ -138,7 +138,7 @@ test('the README covers what, install, connect and the three skills', () => {
 	assert.match(readme, /npx skills add abrahimceylan\/kreatix-skills/);
 	assert.match(readme, /## Connect to Kreatix/);
 	assert.ok(readme.includes('https://api.kreatix.cc/mcp'));
-	assert.ok(readme.includes('npx kreatix-cli'));
+	assert.ok(readme.includes('npx github:abrahimceylan/kreatix-cli'));
 	assert.ok(readme.includes('https://kreatix.cc/settings/agent'));
 	for (const name of SKILLS) {
 		assert.ok(readme.includes(`### ${name}`), `README section for ${name}`);
