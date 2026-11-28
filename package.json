@@ -1,0 +1,21 @@
+{
+  "name": "kreatix-skills",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent skills for Kreatix: schedule one video everywhere, plan a week of posts, and report on the numbers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kreatix (https://kreatix.cc)",
+  "homepage": "https://github.com/abrahimceylan/kreatix-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abrahimceylan/kreatix-skills.git"
+  },
+  "scripts": {
+    "test": "node --test test/skills.test.mjs",
+    "examples": "node dev/run-examples.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
