@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kreatix": {
+      "type": "http",
+      "url": "https://api.kreatix.cc/mcp"
+    }
+  }
+}

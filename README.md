@@ -14,6 +14,25 @@ In all three the agent shows its plan and waits for your yes before anything is 
 
 ## Install
 
+### Claude Code plugin
+
+The plugin adds the Kreatix MCP server (sign in with your Kreatix account, no key) and the three skills. In Claude Code 2.1.275 or later:
+
+```
+/plugin install kreatix --marketplace abrahimceylan/kreatix-skills
+```
+
+On older versions, add the marketplace first, then install:
+
+```
+/plugin marketplace add abrahimceylan/kreatix-skills
+/plugin install kreatix@kreatix
+```
+
+Then type `/mcp`, pick kreatix and sign in to Kreatix in the browser (new here? create your account there) and press Allow. The skills run as `/kreatix:schedule-everywhere`, `/kreatix:weekly-plan` and `/kreatix:post-report`, or when you ask for that job in plain words.
+
+### Other agents
+
 With the [skills](https://github.com/vercel-labs/skills) installer:
 
 ```bash

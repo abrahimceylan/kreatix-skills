@@ -1,0 +1,14 @@
+{
+  "name": "kreatix",
+  "description": "Kreatix for Claude Code: the Kreatix MCP server and three skills for scheduling social media posts.",
+  "owner": {
+    "name": "Kreatix"
+  },
+  "plugins": [
+    {
+      "name": "kreatix",
+      "source": "./",
+      "description": "The Kreatix MCP server (sign in, no key) and three skills: schedule one video everywhere, plan a week of posts, report on the numbers."
+    }
+  ]
+}
