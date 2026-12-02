@@ -2,7 +2,7 @@
   "name": "kreatix",
   "displayName": "Kreatix",
   "version": "0.3.0",
-  "description": "Schedule one video to all your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest accounts from Claude Code. Adds the Kreatix MCP server (sign in with your Kreatix account, no key) and three skills: schedule-everywhere, weekly-plan and post-report.",
+  "description": "Schedule one video to all your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest accounts from Claude. Sign in with your Kreatix account, no key.",
   "author": {
     "name": "Kreatix",
     "url": "https://kreatix.cc"
@@ -19,5 +19,7 @@
     "youtube",
     "facebook",
     "mcp"
-  ]
+  ],
+  "supportUrl": "mailto:support@kreatix.cc",
+  "termsOfServiceUrl": "https://kreatix.cc/terms/"
 }
