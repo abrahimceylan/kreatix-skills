@@ -2,10 +2,10 @@
 name: weekly-plan
 description: Plan a week of short videos from a list of topics, pick a day and time for each, and schedule the ones that already have a video with Kreatix on the user's Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest channels. Use when the user asks for a content calendar, a weekly posting plan, or wants to spread several videos over the coming days.
 license: MIT
-compatibility: Needs a Kreatix account with connected pages, network access, and either the Kreatix MCP server (https://api.kreatix.cc/mcp) or the kreatix-cli command (Node 18 or newer).
+compatibility: Needs a Kreatix account with connected pages, network access, and the Kreatix MCP server (https://api.kreatix.cc/mcp, sign in with the Kreatix account, no key).
 metadata:
   author: kreatix
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Weekly plan
@@ -14,23 +14,19 @@ A list of topics becomes a week of posts: which topic on which day, at what time
 
 ## Connect to Kreatix
 
-Use the first of these that is available.
+This skill works through the Kreatix MCP tools (some agents show them with a prefix such as `mcp__kreatix__`). If they are not available, tell the user to add the hosted Kreatix MCP server, `https://api.kreatix.cc/mcp` (Streamable HTTP), and to sign in with their Kreatix account when the agent opens the browser. No key is needed. In Claude Code the Kreatix plugin adds the server; without the plugin: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp`, then `/mcp`, pick kreatix and sign in. Stop until the tools are there.
 
-1. **Kreatix MCP tools.** If tools named `list_channels`, `schedule_post` and `list_posts` are available (some agents show them with a prefix such as `mcp__kreatix__`), use them. To add the server, its address is `https://api.kreatix.cc/mcp` (Streamable HTTP) with the header `Authorization: Bearer <key>`. In Claude Code: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"`.
-2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx github:abrahimceylan/kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
-3. **Neither.** Tell the user to create a key at https://kreatix.cc/settings/agent (Settings, then AI agent) and to put it in the agent's MCP settings or in `KREATIX_API_KEY`. Do not ask them to paste the key into the chat. Stop until one of the two works.
+| Step | MCP tool |
+|---|---|
+| Accounts | `list_channels` |
+| Groups | `list_groups` |
+| What is planned or went out | `list_posts` |
+| Numbers | `get_stats` |
+| Schedule | `schedule_post` |
+| Move | `reschedule_post` |
+| Cancel | `cancel_post` |
 
-| Step | MCP tool | CLI |
-|---|---|---|
-| Accounts | `list_channels` | `kreatix channels --json` |
-| Groups | `list_groups` | `kreatix groups --json` |
-| What is planned or went out | `list_posts` | `kreatix posts --status upcoming --json` |
-| Numbers | `get_stats` | `kreatix stats --period 30d --json` |
-| Schedule | `schedule_post` | `kreatix schedule --json ...` |
-| Move | `reschedule_post` | `kreatix reschedule <id> --at <time> --json` |
-| Cancel | `cancel_post` | `kreatix cancel <id> --json` |
-
-A 401 means the key is missing or was deleted: ask for a new one from the page above. A 429 means too many requests: wait a minute and say so.
+A 401 means the sign-in expired or was removed: ask the user to sign in again (in Claude Code: `/mcp`, pick kreatix). A 429 means too many requests: wait a minute and say so.
 
 ## Step 1: Collect what you need
 
@@ -70,7 +66,7 @@ Also:
 One row per post:
 
 | Day and time | Topic | First line | Caption | Channels | Video |
-|---|---|---|---|---|---|
+|---|---|
 
 - **First line**: the hook that opens the caption.
 - **Caption**: one caption per video that fits every chosen platform. With an X channel among them, the whole message sits in the first 280 characters, because X gets only those. Instagram takes at most 30 hashtags and 20 @mentions. A YouTube channel also gets a title of up to 100 characters. For a different caption on each platform, use the steps of the `schedule-everywhere` skill for that video.
@@ -80,7 +76,7 @@ Say only what the user told you about each video and product. No invented facts,
 
 ## Step 5: Show the plan and wait for a yes
 
-Show the table, the number of posts it makes (each channel is one post) and which rows will be scheduled now and which wait for a video. One key schedules up to 100 posts an hour and one call takes up to 50 channels: when the plan needs more, say that the rest follows an hour later, and do that only after a new yes at that time.
+Show the table, the number of posts it makes (each channel is one post) and which rows will be scheduled now and which wait for a video. One connection schedules up to 100 posts an hour and one call takes up to 50 channels: when the plan needs more, say that the rest follows an hour later, and do that only after a new yes at that time.
 
 Schedule nothing until the user says yes to this plan. A change to the plan needs a new yes.
 
@@ -98,18 +94,6 @@ One `schedule_post` call per row:
   "tiktok_music_confirmed": true,
   "youtube_title": "The title of this row"
 }
-```
-
-With the CLI:
-
-```bash
-npx github:abrahimceylan/kreatix-cli schedule --json \
-  --channels 101,102,103,104 \
-  --media https://www.tiktok.com/@you/video/7000000000000000001 \
-  --caption "The caption of this row" \
-  --at 2026-12-07T18:00:00+03:00 \
-  --tiktok-privacy PUBLIC_TO_EVERYONE --tiktok-music-confirmed \
-  --youtube-title "The title of this row"
 ```
 
 - Send `tiktok_privacy` and `tiktok_music_confirmed` only with the user's own answers from step 1.

@@ -2,10 +2,10 @@
 name: schedule-everywhere
 description: Take one video link and a goal, write a caption for each platform within that platform's limits, and schedule the video to the chosen Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest channels with Kreatix. Use when the user wants to post or schedule one video to several social accounts at once, cross-post a video, or get platform-specific captions that are then scheduled.
 license: MIT
-compatibility: Needs a Kreatix account with connected pages, network access, and either the Kreatix MCP server (https://api.kreatix.cc/mcp) or the kreatix-cli command (Node 18 or newer).
+compatibility: Needs a Kreatix account with connected pages, network access, and the Kreatix MCP server (https://api.kreatix.cc/mcp, sign in with the Kreatix account, no key).
 metadata:
   author: kreatix
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Schedule everywhere
@@ -14,22 +14,18 @@ One video, one goal, a caption written for each platform, scheduled on the chann
 
 ## Connect to Kreatix
 
-Use the first of these that is available.
+This skill works through the Kreatix MCP tools (some agents show them with a prefix such as `mcp__kreatix__`). If they are not available, tell the user to add the hosted Kreatix MCP server, `https://api.kreatix.cc/mcp` (Streamable HTTP), and to sign in with their Kreatix account when the agent opens the browser. No key is needed. In Claude Code the Kreatix plugin adds the server; without the plugin: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp`, then `/mcp`, pick kreatix and sign in. Stop until the tools are there.
 
-1. **Kreatix MCP tools.** If tools named `list_channels`, `schedule_post` and `list_posts` are available (some agents show them with a prefix such as `mcp__kreatix__`), use them. To add the server, its address is `https://api.kreatix.cc/mcp` (Streamable HTTP) with the header `Authorization: Bearer <key>`. In Claude Code: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"`.
-2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx github:abrahimceylan/kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
-3. **Neither.** Tell the user to create a key at https://kreatix.cc/settings/agent (Settings, then AI agent) and to put it in the agent's MCP settings or in `KREATIX_API_KEY`. Do not ask them to paste the key into the chat. Stop until one of the two works.
+| Step | MCP tool |
+|---|---|
+| Accounts | `list_channels` |
+| Groups | `list_groups` |
+| Schedule | `schedule_post` |
+| Check | `list_posts` |
+| Move | `reschedule_post` |
+| Cancel | `cancel_post` |
 
-| Step | MCP tool | CLI |
-|---|---|---|
-| Accounts | `list_channels` | `kreatix channels --json` |
-| Groups | `list_groups` | `kreatix groups --json` |
-| Schedule | `schedule_post` | `kreatix schedule --json ...` |
-| Check | `list_posts` | `kreatix posts --json` |
-| Move | `reschedule_post` | `kreatix reschedule <id> --at <time> --json` |
-| Cancel | `cancel_post` | `kreatix cancel <id> --json` |
-
-A 401 means the key is missing or was deleted: ask for a new one from the page above. A 429 means too many requests: wait a minute and say so.
+A 401 means the sign-in expired or was removed: ask the user to sign in again (in Claude Code: `/mcp`, pick kreatix). A 429 means too many requests: wait a minute and say so.
 
 ## Step 1: Collect what you need
 
@@ -54,7 +50,7 @@ Call `list_channels` (and `list_groups` when the user names a brand or group). F
 Write a separate caption for each platform among the chosen channels. Keep each one inside its limit.
 
 | Platform | Write within | Notes |
-|---|---|---|
+|---|---|
 | Instagram | 2,200 characters, at most 30 hashtags and 20 @mentions | Kreatix refuses a caption over the hashtag or mention count. The first line shows before "more". |
 | TikTok | 2,200 characters | Hashtags count toward the length. |
 | YouTube | Title up to 100 characters (`youtube_title`), description up to 5,000 | Without a title Kreatix makes one from the caption. Write the title yourself. |
@@ -80,7 +76,7 @@ Rules for the writing:
 
 ## Step 5: Show the plan and wait for a yes
 
-Show one table: channel, platform, time (with the UTC offset), caption, character count against the limit, and the TikTok and YouTube choices. Say how many posts this makes (each channel is one post; one key schedules up to 100 posts an hour and up to 50 channels in one call).
+Show one table: channel, platform, time (with the UTC offset), caption, character count against the limit, and the TikTok and YouTube choices. Say how many posts this makes (each channel is one post; one connection schedules up to 100 posts an hour and up to 50 channels in one call).
 
 Schedule nothing until the user says yes to this plan. A change to the plan needs a new yes.
 
@@ -97,19 +93,9 @@ Schedule nothing until the user says yes to this plan. A change to the plan need
 }
 ```
 
-With the CLI:
-
-```bash
-npx github:abrahimceylan/kreatix-cli schedule --json \
-  --channels 101,201 \
-  --media https://www.tiktok.com/@you/video/7000000000000000001 \
-  --caption "The Instagram caption" \
-  --at 2026-12-05T18:00:00+03:00
-```
-
 - `publish_at` is ISO 8601 with a UTC offset, or `now`. A time without an offset is refused.
 - The first call with a public link makes Kreatix import the video, which can take a few minutes. Wait for the answer; do not send the call again. The answer's `data.media_url` is the stored video: use that link for the remaining calls.
-- Add `tiktok_privacy` and `tiktok_music_confirmed` to the TikTok call, `youtube_title` and `youtube_privacy` to the YouTube call, `cover_url` to the Pinterest call. With the CLI these are `--tiktok-privacy`, `--tiktok-music-confirmed`, `--youtube-title`, `--youtube-privacy` and `--cover`.
+- Add `tiktok_privacy` and `tiktok_music_confirmed` to the TikTok call, `youtube_title` and `youtube_privacy` to the YouTube call, `cover_url` to the Pinterest call.
 
 ## Step 7: Read each answer
 

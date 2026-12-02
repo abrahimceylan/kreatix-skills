@@ -2,10 +2,10 @@
 name: post-report
 description: Pull the numbers of a period from Kreatix (views, likes, comments, followers, follower change, top channels and top posts) and write a short, honest report from them. Use when the user asks how their social posts or accounts did today, yesterday, this week or this month, or wants a performance summary across their Instagram, TikTok, YouTube and Facebook pages.
 license: MIT
-compatibility: Needs a Kreatix account with connected pages, network access, and either the Kreatix MCP server (https://api.kreatix.cc/mcp) or the kreatix-cli command (Node 18 or newer).
+compatibility: Needs a Kreatix account with connected pages, network access, and the Kreatix MCP server (https://api.kreatix.cc/mcp, sign in with the Kreatix account, no key).
 metadata:
   author: kreatix
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Post report
@@ -14,19 +14,15 @@ A short report on how the user's pages did in a period, written only from the nu
 
 ## Connect to Kreatix
 
-Use the first of these that is available.
+This skill works through the Kreatix MCP tools (some agents show them with a prefix such as `mcp__kreatix__`). If they are not available, tell the user to add the hosted Kreatix MCP server, `https://api.kreatix.cc/mcp` (Streamable HTTP), and to sign in with their Kreatix account when the agent opens the browser. No key is needed. In Claude Code the Kreatix plugin adds the server; without the plugin: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp`, then `/mcp`, pick kreatix and sign in. Stop until the tools are there.
 
-1. **Kreatix MCP tools.** If tools named `get_stats` and `list_posts` are available (some agents show them with a prefix such as `mcp__kreatix__`), use them. To add the server, its address is `https://api.kreatix.cc/mcp` (Streamable HTTP) with the header `Authorization: Bearer <key>`. In Claude Code: `claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"`.
-2. **The CLI.** With a shell and the key in `KREATIX_API_KEY`, run `npx github:abrahimceylan/kreatix-cli <command> --json`. Each answer is one JSON object with `ok`, `summary` and `data`; on `ok: false` read `error.code` and `error.message`.
-3. **Neither.** Tell the user to create a key at https://kreatix.cc/settings/agent (Settings, then AI agent) and to put it in the agent's MCP settings or in `KREATIX_API_KEY`. Do not ask them to paste the key into the chat. Stop until one of the two works.
+| Step | MCP tool |
+|---|---|
+| Numbers | `get_stats` |
+| Failed posts | `list_posts` |
+| Accounts | `list_channels` |
 
-| Step | MCP tool | CLI |
-|---|---|---|
-| Numbers | `get_stats` | `kreatix stats --period 7d --json` |
-| Failed posts | `list_posts` | `kreatix posts --status failed --json` |
-| Accounts | `list_channels` | `kreatix channels --json` |
-
-A 401 means the key is missing or was deleted: ask for a new one from the page above. A 429 means too many requests: wait a minute and say so.
+A 401 means the sign-in expired or was removed: ask the user to sign in again (in Claude Code: `/mcp`, pick kreatix). A 429 means too many requests: wait a minute and say so.
 
 ## Step 1: Pick the period
 
@@ -38,10 +34,6 @@ Call `get_stats` with the period:
 
 ```json
 { "period": "7d" }
-```
-
-```bash
-npx github:abrahimceylan/kreatix-cli stats --period 7d --json
 ```
 
 The answer holds:
@@ -88,7 +80,7 @@ End with at most two observations that follow directly from the figures, for exa
 ## Last 7 days (25 Nov to 1 Dec, numbers updated 1 Dec 11:00)
 
 | | This period | Period before | Change |
-|---|---|---|---|
+|---|---|
 | Views | ... | ... | ... |
 | Likes | ... | ... | ... |
 | Comments | ... | ... | ... |

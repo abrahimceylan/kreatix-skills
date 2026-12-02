@@ -52,41 +52,26 @@ Without the installer, copy a folder from `skills/` into your agent's skills fol
 
 ## Connect to Kreatix
 
-The skills reach Kreatix in one of two ways. Either is enough.
+The skills work through the hosted Kreatix MCP server. You sign in with your Kreatix account; there is no key to create or paste.
 
-First, the key for both:
-
-1. Sign in at [kreatix.cc](https://kreatix.cc) and connect your pages.
-2. Open Settings, then AI agent ([kreatix.cc/settings/agent](https://kreatix.cc/settings/agent)) and create a key. It starts with `kx_live_` and is shown once.
-
-To switch a key off, delete it on the same page. It stops working at once.
-
-### A: The MCP server
-
-Add the hosted Kreatix MCP server to your agent:
+1. Sign up or sign in at [kreatix.cc](https://kreatix.cc) and connect your pages.
+2. Add the server to your agent:
 
 | | |
 |---|---|
 | Address | `https://api.kreatix.cc/mcp` |
 | Transport | Streamable HTTP |
-| Header | `Authorization: Bearer kx_live_...` |
+| Sign-in | OAuth: the agent opens a Kreatix page in the browser, you press Allow |
 
-In Claude Code:
+The Claude Code plugin above adds it for you. Without the plugin, in Claude Code:
 
-```bash
-claude mcp add --transport http kreatix https://api.kreatix.cc/mcp --header "Authorization: Bearer $KREATIX_API_KEY"
+```
+claude mcp add --transport http kreatix https://api.kreatix.cc/mcp
 ```
 
-Other agents, and sign-in without a key: [github.com/abrahimceylan/kreatix-mcp](https://github.com/abrahimceylan/kreatix-mcp).
+then type `/mcp`, pick kreatix and sign in. Setup for Cursor, VS Code, Codex, Gemini CLI and other agents: [github.com/abrahimceylan/kreatix-mcp](https://github.com/abrahimceylan/kreatix-mcp).
 
-### B: The CLI
-
-For agents that run shell commands. Put the key in the agent's environment and the skills call [kreatix-cli](https://github.com/abrahimceylan/kreatix-cli) through npx (Node 18 or newer):
-
-```bash
-export KREATIX_API_KEY=kx_live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-npx github:abrahimceylan/kreatix-cli channels
-```
+To disconnect an agent, remove it on [kreatix.cc/settings/agent](https://kreatix.cc/settings/agent). It stops working at once.
 
 ## The three skills
 
@@ -112,7 +97,7 @@ The agent calls `get_stats` and writes a short report: the headline numbers, the
 
 - The video is a link: your own public YouTube, TikTok, Instagram or Facebook post, or a video already in your Kreatix library. Links on other sites, local files and images are not accepted through the agent. Upload those in the Kreatix app.
 - A post to a TikTok channel needs your privacy choice and your agreement to TikTok's Music Usage Confirmation. The skills ask you; they do not choose for you.
-- One key makes up to 120 requests a minute and schedules up to 100 posts an hour, where each channel counts as one post.
+- One connection makes up to 120 requests a minute and schedules up to 100 posts an hour, where each channel counts as one post.
 - Stats cover Instagram, Facebook, TikTok and YouTube.
 - Scheduling needs an active Kreatix plan, the same as scheduling in the app.
 
@@ -124,18 +109,11 @@ The [`examples`](examples) folder has one sample run per skill:
 - [`examples/weekly-plan.md`](examples/weekly-plan.md)
 - [`examples/post-report.md`](examples/post-report.md)
 
-They are samples, not live data. A script (`dev/run-examples.mjs`) follows the steps of each skill against a local mock of the Kreatix server with made-up accounts, and writes down the calls and the answers. No real account is read.
+They are samples with made-up accounts, not live data. No real account was read.
 
-## Development
+## What is in this repository
 
-```bash
-git clone https://github.com/abrahimceylan/kreatix-skills.git
-cd kreatix-skills
-npm test            # checks the skill format, the tool names and fields, and the samples
-npm run examples    # writes examples/ again from the mock
-```
-
-There is nothing to install: the tests use Node's own test runner and the mock server in `dev/mock-server.cjs`. They never contact Kreatix.
+Plain Markdown and JSON, nothing to build or run: `skills/` (the three skills), `.claude-plugin/` and `.mcp.json` (the Claude Code plugin), `examples/` (one sample run per skill).
 
 ## License
 
