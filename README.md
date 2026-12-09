@@ -1,6 +1,6 @@
 # kreatix-skills
 
-Agent skills for [Kreatix](https://kreatix.cc), a social media scheduler for people who run many accounts. One video goes to every Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest account you connected, each with its own platform settings.
+Agent skills for [Kreatix](https://kreatix.cc), a social media scheduler for people who run many accounts and want to run them like one. One video goes to every Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest account you connected, each with its own platform settings.
 
 A skill is a folder with a `SKILL.md` file that tells an AI agent how to do one job. These three follow the open [Agent Skills](https://agentskills.io) format, so they work in Claude Code, Codex, Cursor, Gemini CLI, OpenClaw and other agents that read it.
 
