@@ -26,7 +26,7 @@
 }
 ```
 
-**Kreatix answered:** Views 186300, follower change 412, followers 100864 (7d). Instagram, Facebook, TikTok and YouTube are measured; X, LinkedIn and Pinterest have no numbers.
+**Kreatix answered:** Views 186300, follower change 412, followers 100864 (7d). Instagram, Facebook, TikTok, YouTube and Pinterest are measured (Pinterest fills in a day about two days later); X and LinkedIn have no numbers.
 
 The data of this answer, as Kreatix returned it:
 
@@ -245,6 +245,6 @@ Followers now: 100,864. Engagement rate: 5.29%.
 - Example Coffee (Instagram, channel 201) must be reconnected before anything goes out there.
 - Example Coffee (TikTok, channel 202) has a page alarm: dropped.
 
-Measured: Instagram, Facebook, TikTok, YouTube. Not measured: X, LinkedIn, Pinterest. Days are Istanbul calendar days.
+Measured: Instagram, Facebook, TikTok, YouTube, Pinterest. Not measured: X, LinkedIn. Days are Istanbul calendar days.
 
 Observations: TikTok brought 121,400 of the 186,300 views (65.2%). The most viewed post had 61,200 views in the period. These follow from the figures above; the numbers do not say why.

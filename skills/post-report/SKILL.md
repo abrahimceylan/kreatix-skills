@@ -61,7 +61,7 @@ Keep it short enough to read in a minute. This order works:
 4. **By platform**, then the **top channels**: a few lines or a small table.
 5. **Top posts**: up to three, each with its channel, views in the period and link.
 6. **Needs attention** (only when you made the optional reads): failed posts with Kreatix's error text, channels to reconnect, channels with an alarm.
-7. **What the numbers do not cover**: Instagram, Facebook, TikTok and YouTube are measured; X, LinkedIn and Pinterest have no numbers in Kreatix. Days are Istanbul calendar days.
+7. **What the numbers do not cover**: Instagram, Facebook, TikTok, YouTube and Pinterest are measured (Pinterest fills in a day about two days later); X and LinkedIn have no numbers in Kreatix. Days are Istanbul calendar days.
 
 End with at most two observations that follow directly from the figures, for example which platform brought most of the views. Mark them as observations.
 
@@ -93,7 +93,7 @@ Followers now: ... Engagement rate: ...
 **Top posts**: ...
 **Needs attention**: ...
 
-Measured: Instagram, Facebook, TikTok, YouTube. Not measured: X, LinkedIn, Pinterest.
+Measured: Instagram, Facebook, TikTok, YouTube, Pinterest. Not measured: X, LinkedIn.
 
 Observations: ...
 ```

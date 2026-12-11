@@ -45,7 +45,7 @@ On the target channels 3 post(s) are waiting (9007 on channel 104, Tue 1 Dec, 11
 }
 ```
 
-**Kreatix answered:** Views 763830, follower change 1689, followers 100864 (30d). Instagram, Facebook, TikTok and YouTube are measured; X, LinkedIn and Pinterest have no numbers.
+**Kreatix answered:** Views 763830, follower change 1689, followers 100864 (30d). Instagram, Facebook, TikTok, YouTube and Pinterest are measured (Pinterest fills in a day about two days later); X and LinkedIn have no numbers.
 
 **Call** `list_posts`
 
